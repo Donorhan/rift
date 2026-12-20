@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift — A passage between worlds</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#030510;color:white;font:14px Arial,sans-serif;--pad:clamp(20px,3.6vw,64px)}
+canvas{display:block;touch-action:none}
+header,footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;pointer-events:none;transition:opacity .45s}
+header{top:5%;gap:12px}
+strong{font-size:19px;letter-spacing:.31em;margin-right:auto}
+button{color:white;pointer-events:auto;background:#08102655;backdrop-filter:blur(12px);border:1px solid #d6ecff50;border-radius:50px;cursor:pointer;display:flex;justify-content:center;align-items:center;width:44px;height:44px;transition:.3s}
+button:hover,button:focus-visible{background:#598ac455;border-color:white;box-shadow:0 0 30px #4baaff44}
+svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+footer{bottom:6%;justify-content:center}
+aside{position:absolute;left:0;text-shadow:0 2px 6px black}
+small{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.22em;color:#acdeff}
+small:before{content:'';width:22px;height:1px;background:currentColor}
+#world{font-size:23px;margin-top:8px;letter-spacing:.02em}
+#pad,[hidden]{display:none}
+#action{position:absolute;right:var(--pad);bottom:6%;width:auto;padding:0 16px;gap:10px;font:14px Arial}
+#action:before{content:"E";font-size:12px;padding:4px 6px;border:1px solid #ffffff70;border-radius:4px}
+.holding canvas{cursor:crosshair}
+.holding:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid white;width:8px;height:8px;border-radius:50%;box-shadow:0 0 5px #000;pointer-events:none}
+@media(max-width:1050px){#action{bottom:16%}}
+@media(pointer:coarse){#action:before{display:none}#action{bottom:18%}}
+
+nav{display:flex;align-items:center;gap:8px;font-size:13px;color:#e1eaff;text-shadow:0 1px 5px #000}
+kbd{border:1px solid #ffffff62;background:#060f20aa;border-radius:5px;padding:5px 7px;font:12px Arial}
+nav span{margin-right:14px}
+.flying footer,.flying header{opacity:0}
+.flying button{pointer-events:none}
+[aria-pressed=true] .mute{display:none}
+@media(max-width:930px){footer{justify-content:flex-end}nav span{margin:0}nav{font-size:11px}}
+@media(pointer:coarse),(max-width:740px){
+  nav{display:none}aside{left:auto;right:0;text-align:right}small{justify-content:flex-end}
+  #world{font-size:18px}button{width:40px;height:40px}header{gap:8px}
+  #pad{display:grid;place-items:center;position:absolute;bottom:0;left:8px;width:108px;height:108px;border:1px solid #fff6;border-radius:50%;background:#0003;pointer-events:auto;touch-action:none}
+  #pad i{border-radius:50%;background:#fffa;width:38px;height:38px}
+}
+</style>
+<body>
+<header>
+<svg width="40" height="42" viewBox="-20 -21 40 42" stroke-width="2">
+<g transform="rotate(32)" stroke-width="2"><ellipse rx="12" ry="19"/><ellipse rx="8" ry="15" transform="rotate(19)"/><ellipse rx="4" ry="10" transform="rotate(38)"/></g></svg>
+<strong>RIFT</strong>
+<button id="sound" aria-label="Ambient sound" aria-pressed="true" title="Ambient sound"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/><path class="mute" d="M3 3l18 18" stroke="#080f21" stroke-width="5"/><path class="mute" d="M3 3l18 18"/></svg></button>
+<button id="full" aria-label="Fullscreen" title="Fullscreen"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</header>
+<button id="action" hidden>Grab</button>
+<footer>
+<aside aria-live="polite"><small id="number">WORLD 01</small><div id="world">Boreal Street</div></aside>
+<nav><kbd>W A S D</kbd><span>Walk</span><kbd>Mouse</kbd><span>Look</span><kbd>Shift</kbd> Run</nav>
+<div id="pad"><i></i></div>
+</footer>
+<script type="module" src="main.js"></script>
+</body></html>
